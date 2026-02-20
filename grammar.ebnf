@@ -1,0 +1,12 @@
+expr = additive ;
+additive = multiplicative , { ( "+" | "-" ) , multiplicative } ;
+multiplicative = power , { ( "*" | "/" ) , power } ;
+power = prefix , [ "^" , power ] ;
+prefix = { ( "+" | "-" ) } , postfix;
+postfix = primary , ( { "!" } | call ) ;
+call = "(" expr , { "," , expr } ")" ;
+primary = number | identifier | "(" expr ")" ;
+number = { digit } , [ "." , { digit } ] ;
+digit = "0" | "1" ... "8" | "9"
+identifier = alpha_char , { ( alpha_char | digit | "_" ) } (* TODO: add symbol support *)
+alpha_char = "a" | "b" ... "y" | "z" ;
