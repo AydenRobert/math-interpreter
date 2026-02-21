@@ -25,6 +25,7 @@ typedef enum {
 
 typedef enum {
     BINARY_OP_NONE,
+    BINARY_OP_EQUALS,
     BINARY_OP_ADD,
     BINARY_OP_SUB,
     BINARY_OP_MUL,
@@ -71,5 +72,3 @@ struct ast_node {
 };
 
 void print_ast(ast_node *n);
-
-ast_node *ast_simplify(ast_node *n, arena *a);

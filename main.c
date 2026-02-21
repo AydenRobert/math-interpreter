@@ -5,7 +5,7 @@
 #include <stdio.h>
 
 int main(void) {
-    char str[] = "(1.23+3!)sin(+3)";
+    char str[] = "x + y = (1 * 4)sin(3)";
     printf("STRING: %s\n\n", str);
 
     arena a = {0};
@@ -23,11 +23,6 @@ int main(void) {
     parser_create(&p, &a);
     parser_parse(&p, &tok);
 
-    print_ast(p.base_node);
-
-    p.base_node = ast_simplify(p.base_node, &a);
-
-    printf("\n");
     print_ast(p.base_node);
 
     return 0;

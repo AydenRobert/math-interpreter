@@ -6,8 +6,8 @@
 #include <stdio.h>
 
 static char token_types[TOKEN_MAX - 1][11] = {
-    "numeric\0", "identifier\0", "plus\0", "minus\0",  "star\0",
-    "slash\0",   "carrot\0",     "bang\0", "lparen\0", "rparen\0",
+    "numeric\0", "identifier\0", "plus\0",   "minus\0",  "star\0",  "slash\0",
+    "carrot\0",  "bang\0",       "lparen\0", "rparen\0", "comma\0", "equals\0",
 };
 
 b8 is_numeric(char c);
@@ -126,6 +126,9 @@ b8 tokenize_symbol(tokenizer *t) {
         break;
     case ',':
         tok.type = TOKEN_COMMA;
+        break;
+    case '=':
+        tok.type = TOKEN_EQUALS;
         break;
     default:
         return false;

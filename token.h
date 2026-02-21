@@ -19,6 +19,7 @@ typedef enum {
     TOKEN_LPAREN,
     TOKEN_RPAREN,
     TOKEN_COMMA,
+    TOKEN_EQUALS,
     TOKEN_MAX,
 } token_type;
 

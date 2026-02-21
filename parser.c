@@ -88,7 +88,7 @@ b8 is_prefix(token_type t) { return t == TOKEN_PLUS || t == TOKEN_MINUS; }
 
 b8 is_infix(token_type t) {
     return t == TOKEN_PLUS || t == TOKEN_MINUS || t == TOKEN_STAR ||
-           t == TOKEN_SLASH || t == TOKEN_CARROT;
+           t == TOKEN_SLASH || t == TOKEN_CARROT || t == TOKEN_EQUALS;
 }
 
 b8 is_postfix(token_type t) { return t == TOKEN_BANG || t == TOKEN_LPAREN; }
@@ -109,6 +109,8 @@ binary_op tok_to_binary_op(token_type t) {
         return BINARY_OP_DIV;
     case TOKEN_CARROT:
         return BINARY_OP_POW;
+    case TOKEN_EQUALS:
+        return BINARY_OP_EQUALS;
     default:
         return BINARY_OP_NONE;
     }
@@ -117,6 +119,7 @@ binary_op tok_to_binary_op(token_type t) {
 u32 get_prec(binary_op op) {
     switch (op) {
     case BINARY_OP_NONE:
+    case BINARY_OP_EQUALS:
         return 0;
     case BINARY_OP_ADD:
     case BINARY_OP_SUB:
