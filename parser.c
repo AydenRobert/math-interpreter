@@ -216,7 +216,12 @@ ast_node *parse_prefix(parser *p) {
     *n = (ast_node){0};
     n->type = AST_UNARY;
     n->unary.op = op;
-    n->unary.primary = parse_primary(p);
+
+    if (is_prefix(tok_peek(p).type)) {
+        n->unary.primary = parse_prefix(p);
+    } else {
+        n->unary.primary = parse_primary(p);
+    }
 
     return n;
 }

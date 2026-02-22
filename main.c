@@ -25,5 +25,15 @@ int main(void) {
 
     print_ast(p.base_node);
 
+    // Steps
+    // 1 -> Simplify i.e. 1 - 1 = 0 or 1 + 0 = 1 -> basic identities
+    // 2 -> Flatten i.e. ADD(x, SUB(y, z)) = ADD(x, y, -z)
+    // 3 -> Simplify again
+    // 4 -> Function resolution -> Collecting all symbols, resolving known
+    // symbols
+    // 5 -> Function Simplification -> sin(pi) = 0
+    // 6 -> Number collection -> MUL(NUM(3), NUM(pi)) = NUM(3pi) -> turn to
+    // internal number representation
+
     return 0;
 }

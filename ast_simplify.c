@@ -32,10 +32,8 @@ ast_node *ast_simplify(ast_node *n, arena *a) {
     }
 }
 
-// +x = x
-// --x = x
-// TODO: implement recursive formula for small natural numbers
-// x! -> gamma(x + 1)
+// unary_pos_rule() = +x = x
+// unary_neg_rule() = --x = x
 ast_node *simplify_unary(ast_node *n, arena *a) { return n; }
 
 // x ( + | - | * ) y where x, y exist in the integers can be simplified directly

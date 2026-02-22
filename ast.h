@@ -2,6 +2,7 @@
 
 #include "arena.h"
 #include "defines.h"
+#include "types.h"
 
 typedef struct ast_node ast_node;
 
@@ -32,11 +33,6 @@ typedef enum {
     BINARY_OP_DIV,
     BINARY_OP_POW,
 } binary_op;
-
-typedef struct {
-    char *start;
-    u32 len;
-} str_span;
 
 typedef struct {
     ast_node **nodes;
